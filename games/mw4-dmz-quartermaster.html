@@ -531,7 +531,9 @@ const UPGRADES=[
   ["V",500000,"Cap 5M",{"Degraded Execution Footage":10}],
   ["VI",500000,"Cap 10M",{"Nuclear Program Files":10,"Encrypted Archive":10}],
   ["VII",500000,"Cap 25M",{"W.M.D Manifest":10}],
-  ["VIII",500000,"Cap unknown",{"Foreign Intelligence Targets":10,"Cipher Code Ledger":10},"unverified"]]},
+  ["VIII",500000,"Cap 50M",{"Foreign Intelligence Targets":10,"Cipher Code Ledger":10},"unverified"],
+  ["IX",null,"Cap 100M",null,"unverified"],
+  ["X",null,"Cap 250M",null,"unverified"]]},
  {id:"uncPrint",station:"3D Printer",name:"Uncommon Ingredient Printing",tiers:[
   ["I",50000,"Print Uncommon ingredients",{"Biomaterials":20,"High-Tenacity Fibers":10,"Comms Module":5}]]},
  {id:"epicPrint",station:"3D Printer",name:"Epic Ingredient Printing",tiers:[
@@ -554,7 +556,7 @@ const UPGRADES=[
   ["II",null,"More Vendor items",{"Control Units":20,"High-Tenacity Fibers":10,"Nylon Cloth":10,"Nano-Structured Alloy":2}]]}
 ];
 for(const u of UPGRADES){
-  u.tiers=u.tiers.map(([label,cash,eff,need,flag],i)=>({label,cash,eff,need,flag,idx:i}));
+  u.tiers=u.tiers.map(([label,cash,eff,need,flag],i)=>({label,cash,eff,need:need||{},unknownNeed:!need,flag,idx:i}));
   for(const t of u.tiers) for(const n in t.need){
     if(!ITEMS[n]) console.warn("Unknown item",n);
     else ITEMS[n].ups.push({u,t,qty:t.need[n]});
@@ -683,7 +685,7 @@ for(const r of RECIPES){
 }
 
 const RCAT_ORDER=["Consumables","Plate Carriers","Backpacks","Tacticals","Lethals","Field Upgrades","Fire Support","Gear","Ingredients"];
-const RCAT_MAP={"1-Plate Armor Vest": "Plate Carriers", "2-Plate Armor Vest": "Plate Carriers", "2-Plate Ballistic Gel Vest": "Plate Carriers", "2-Plate Helmet Armor Vest": "Plate Carriers", "3-Plate Armor Vest": "Plate Carriers", "3-Plate Ballistic Gel Vest": "Plate Carriers", "3-Plate Helmet Armor Vest": "Plate Carriers", "3.5-Plate Armor Vest": "Plate Carriers", "Argonaut Armor": "Plate Carriers", "Tempered Armor Vest": "Plate Carriers", "Bandage": "Consumables", "Medkit": "Consumables", "Energy Drink": "Consumables", "Pain Killers": "Consumables", "Self-Revive Kit": "Consumables", "Radiation Blockers": "Consumables", "Smelling Salts": "Consumables", "Sedative Inhaler": "Consumables", "Concussion Grenade": "Tacticals", "Decoy Grenade": "Tacticals", "Flash": "Tacticals", "Smoke Grenade": "Tacticals", "Snapshot Grenade": "Tacticals", "Stun Grenade": "Tacticals", "Heartbeat Sensor": "Tacticals", "Stim": "Tacticals", "Shock Stick": "Tacticals", "Spotter Scope": "Tacticals", "C4": "Lethals", "Claymore": "Lethals", "Frag Grenade": "Lethals", "Molotov Cocktail": "Lethals", "Proximity Mine": "Lethals", "Semtex": "Lethals", "Thermite": "Lethals", "Throwing Knife": "Lethals", "Drill Charge": "Lethals", "Screamer Mine": "Lethals", "Door Breacher Charge": "Lethals", "Trip Wire": "Lethals", "Zip Gun": "Lethals", "Ammo Box": "Field Upgrades", "Armor Box": "Field Upgrades", "Consumable Box": "Field Upgrades", "Hazmat Box": "Field Upgrades", "Medical Box": "Field Upgrades", "Survivor Box": "Field Upgrades", "Utility Box": "Field Upgrades", "DDOS": "Field Upgrades", "Inflatable Decoy": "Field Upgrades", "Portable Radar": "Field Upgrades", "Recon Drone": "Field Upgrades", "Riot Shield": "Field Upgrades", "Smoke Wall": "Field Upgrades", "Trophy System": "Field Upgrades", "Seeker Drone": "Field Upgrades", "Razor Wire Trap": "Field Upgrades", "Revive Pistol": "Field Upgrades", "UAV": "Fire Support", "Advanced UAV": "Fire Support", "Artillery Beacon": "Fire Support", "Bomb Glider": "Fire Support", "Bombing Run": "Fire Support", "Care Package": "Fire Support", "Combat Drone": "Fire Support", "Crossfire": "Fire Support", "Fulton Drop Marker": "Fire Support", "Impact Warhead": "Fire Support", "Railgun Sentry": "Fire Support", "SAM Airburst Turret": "Fire Support", "Gas Mask": "Gear", "Durable Gas Mask": "Gear", "Night Vision Goggles": "Gear", "Weak Night Vision Goggles": "Gear", "Elite Night Vision Goggles": "Gear", "Rebreather": "Gear", "Parachute": "Gear", "Disposable Parachute": "Gear", "Defibrillator": "Gear", "Encodable Blank Keycard": "Gear", "Staff Emergency Exfil Keycard": "Gear"};
+const RCAT_MAP={"1-Plate Armor Vest": "Plate Carriers", "2-Plate Armor Vest": "Plate Carriers", "2-Plate Ballistic Gel Vest": "Plate Carriers", "2-Plate Helmet Armor Vest": "Plate Carriers", "3-Plate Armor Vest": "Plate Carriers", "3-Plate Ballistic Gel Vest": "Plate Carriers", "3-Plate Helmet Armor Vest": "Plate Carriers", "3.5-Plate Armor Vest": "Plate Carriers", "Argonaut Armor": "Plate Carriers", "Tempered Armor Vest": "Plate Carriers", "Bandage": "Consumables", "Medkit": "Consumables", "Energy Drink": "Consumables", "Pain Killers": "Consumables", "Self-Revive Kit": "Consumables", "Radiation Blockers": "Consumables", "Smelling Salts": "Consumables", "Sedative Inhaler": "Consumables", "Concussion Grenade": "Tacticals", "Decoy Grenade": "Tacticals", "Flash": "Tacticals", "Smoke Grenade": "Tacticals", "Snapshot Grenade": "Tacticals", "Stun Grenade": "Tacticals", "Heartbeat Sensor": "Tacticals", "Stim": "Tacticals", "Shock Stick": "Tacticals", "Spotter Scope": "Tacticals", "C4": "Lethals", "Claymore": "Lethals", "Frag Grenade": "Lethals", "Molotov Cocktail": "Lethals", "Proximity Mine": "Lethals", "Semtex": "Lethals", "Thermite": "Lethals", "Throwing Knife": "Lethals", "Drill Charge": "Lethals", "Screamer Mine": "Lethals", "Door Breacher Charge": "Lethals", "Trip Wire": "Lethals", "Zip Gun": "Lethals", "Ammo Box": "Field Upgrades", "Armor Box": "Field Upgrades", "Consumable Box": "Field Upgrades", "Hazmat Box": "Field Upgrades", "Medical Box": "Field Upgrades", "Survivor Box": "Field Upgrades", "Utility Box": "Field Upgrades", "DDOS": "Field Upgrades", "Inflatable Decoy": "Field Upgrades", "Portable Radar": "Field Upgrades", "Recon Drone": "Field Upgrades", "Riot Shield": "Field Upgrades", "Smoke Wall": "Field Upgrades", "Trophy System": "Field Upgrades", "Seeker Drone": "Field Upgrades", "Razor Wire Trap": "Field Upgrades", "Revive Pistol": "Field Upgrades", "UAV": "Fire Support", "Advanced UAV": "Fire Support", "Artillery Beacon": "Fire Support", "Bomb Glider": "Fire Support", "Bombing Run": "Fire Support", "Care Package": "Fire Support", "Combat Drone": "Fire Support", "Crossfire": "Fire Support", "Fulton Drop Marker": "Field Upgrades", "Impact Warhead": "Fire Support", "Railgun Sentry": "Fire Support", "SAM Airburst Turret": "Field Upgrades", "Gas Mask": "Gear", "Durable Gas Mask": "Gear", "Night Vision Goggles": "Gear", "Weak Night Vision Goggles": "Gear", "Elite Night Vision Goggles": "Gear", "Rebreather": "Field Upgrades", "Parachute": "Gear", "Disposable Parachute": "Gear", "Defibrillator": "Field Upgrades", "Encodable Blank Keycard": "Gear", "Staff Emergency Exfil Keycard": "Consumables"};
 const rCat=r=>RCAT_MAP[r.name]||(/Backpack/.test(r.name)?"Backpacks":"Ingredients");
 /* ---------- state ---------- */
 const KEY="mw4fob.v1";
@@ -999,7 +1001,7 @@ function renderFob(){
         <button class="node" data-up="${u.id}" data-t="${t.idx}" aria-label="Toggle ${esc(u.name)} tier ${esc(t.label)}">${esc(t.label)}</button>
         <div class="tbody">
           <div class="tline"><span class="eff">${esc(t.eff)}${flag}</span><span class="cash">${money(t.cash)}</span></div>
-          ${chips?`<div class="need">${chips}</div>`:`<div class="tnote">Cash only</div>`}
+          ${chips?`<div class="need">${chips}</div>`:`<div class="tnote">${t.unknownNeed?"Requirements not documented yet":"Cash only"}</div>`}
         </div></div>`;
     }
     html+=`</div>`;
